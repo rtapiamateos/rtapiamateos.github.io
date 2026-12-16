@@ -1,0 +1,29 @@
+{
+  "name": "daft-lab-portfolio",
+  "version": "1.97.0",
+  "description": "DAFT-LAB // SYSTEM OS v1.97 — Rubén Tapia Mateos portfolio",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "sprites": "python scripts/slice_sprites.py && python scripts/slice_ui_kit.py && python scripts/slice_helmet.py"
+  },
+  "type": "module",
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  },
+  "private": true
+}
