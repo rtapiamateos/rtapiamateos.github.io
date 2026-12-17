@@ -4,6 +4,7 @@ import { ExternalLink, FolderGit2 } from 'lucide-react'
 import { projects, type ProjectCategory } from '../../data/portfolioData'
 import { useLang } from '../../i18n/LanguageContext'
 import { Sprite } from '../Sprite'
+import { TempusShowcase } from '../showcases/TempusShowcase'
 
 const CAT_COLOR: Record<ProjectCategory, string> = { dotnet: '#00D2FF', react: '#FF2A2A', ai: '#00FF66', lab: '#F5C542' }
 const CAT_LABEL: Record<ProjectCategory, string> = { dotnet: '.NET', react: 'REACT', ai: 'AI', lab: 'LAB' }
@@ -91,7 +92,7 @@ export function ProjectsSection() {
                   <motion.li
                     key={p.code}
                     variants={{ hidden: { opacity: 0, y: 14, rotateX: -12 }, show: { opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.28 } } }}
-                    className="group relative"
+                    className={`group relative ${p.showcase ? '@2xl:col-span-2' : ''}`}
                   >
                     {/* pestaña tipo carpeta */}
                     <div className="ml-3 inline-block rounded-t-md border-x-2 border-t-2 border-bevel-hi bg-[#d8d4c8] px-3 pt-0.5 font-mono text-[10px] font-bold text-[#1a1d24]">
@@ -110,6 +111,11 @@ export function ProjectsSection() {
                           {p.status === 'online' ? 'ONLINE' : 'WIP'}
                         </span>
                       </header>
+                      {p.showcase === 'tempus' && (
+                        <div className="@container">
+                          <TempusShowcase />
+                        </div>
+                      )}
                       <p className="text-[15px] leading-snug">{t(p.summary)}</p>
                       <dl className="grid gap-2 text-[13px] leading-snug">
                         <div>

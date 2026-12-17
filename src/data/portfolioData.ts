@@ -68,9 +68,34 @@ export type Project = {
   repoUrl?: string
   demoUrl?: string
   progress?: number
+  /** Proyecto destacado: ocupa todo el ancho y muestra su animación. */
+  showcase?: 'tempus'
 }
 
 export const projects: Project[] = [
+  {
+    code: 'PRJ_00',
+    name: 'TEMPUS.EXE',
+    category: 'react',
+    status: 'online',
+    year: 2026,
+    showcase: 'tempus',
+    summary: {
+      es: 'Comparador de pronósticos para la montaña: cruza 5 modelos meteorológicos (hasta 7 con AEMET y OpenWeather) y te dice en qué coinciden y en qué no. Incluye a Nivi, un chat que entiende «¿va a nevar en Cerler el finde?».',
+      en: 'Mountain forecast comparator: it crosses 5 weather models (up to 7 with AEMET and OpenWeather) and tells you where they agree and where they do not. Includes Nivi, a chat that understands "will it snow in Cerler this weekend?".',
+    },
+    stack: ['React 19', 'TypeScript', 'Vite', 'MapLibre GL', 'TanStack Query', 'Zustand', 'PWA', 'Vitest'],
+    architecture: {
+      es: 'Sin backend: un adaptador por API (Open-Meteo multimodelo, MET Norway, AEMET, OpenWeather), consenso por mediana con indicador de acuerdo, ajuste a la altitud de la cima, caché offline y claves opcionales guardadas sólo en el navegador.',
+      en: 'No backend: one adapter per API (Open-Meteo multi-model, MET Norway, AEMET, OpenWeather), median consensus with an agreement score, summit-altitude adjustment, offline cache and optional keys stored only in the browser.',
+    },
+    impact: {
+      es: 'Una sola pantalla para decidir una salida: cota de nieve, rachas, aludes, mapa topográfico y comparación por fuente. ES/EN, modo oscuro y móvil.',
+      en: 'One screen to decide a trip: snow line, gusts, avalanche risk, topo map and per-source comparison. ES/EN, dark mode and mobile.',
+    },
+    repoUrl: 'https://github.com/rtapiamateos/Tempus',
+    demoUrl: 'https://rtapiamateos.github.io/Tempus/',
+  },
   {
     code: 'PRJ_01',
     name: 'CORE_API.NET',
